@@ -1,10 +1,13 @@
 import {
   ArcElement,
+  BarController,
   BarElement,
   CategoryScale,
   Chart,
+  DoughnutController,
   Legend,
   LinearScale,
+  LineController,
   LineElement,
   PointElement,
   Tooltip,
@@ -95,7 +98,21 @@ let initialized = false;
 export function setupCharts() {
   if (initialized) return;
   initialized = true;
-  Chart.register(CategoryScale, LinearScale, BarElement, LineElement, PointElement, ArcElement, Tooltip, Legend, ValueLabels, DonutLabels);
+  Chart.register(
+    CategoryScale,
+    LinearScale,
+    BarController,
+    BarElement,
+    LineController,
+    LineElement,
+    PointElement,
+    DoughnutController,
+    ArcElement,
+    Tooltip,
+    Legend,
+    ValueLabels,
+    DonutLabels
+  );
   Chart.defaults.color = '#8CA0B8';
   Chart.defaults.font.family = "'Inter',sans-serif";
   Chart.defaults.font.size = 11.5;
