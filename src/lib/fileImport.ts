@@ -1,4 +1,3 @@
-import * as XLSX from 'xlsx';
 import { parseCSV } from './csv';
 import { rowsToRecords } from './normalize';
 import type { AtendimentoRecord } from '../types';
@@ -16,6 +15,7 @@ async function lerArquivo(file: File): Promise<AbaRows[]> {
     return [{ aba: file.name.replace(/\.csv$/i, ''), rows: parseCSV(txt) }];
   }
   const buf = await file.arrayBuffer();
+  const XLSX = await import('xlsx');
   const wb = XLSX.read(buf, { type: 'array', cellDates: true });
   return wb.SheetNames.map((n) => ({
     aba: n,

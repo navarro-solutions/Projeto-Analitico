@@ -1,4 +1,3 @@
-import { jsPDF } from 'jspdf';
 import { fmtDate, fmtInt, fmtMoney } from './format';
 import { computeKpis } from './kpi';
 import type { ChartInstance } from './chartSetup';
@@ -67,7 +66,8 @@ interface GerarPdfParams {
   charts: Record<string, ChartInstance | null | undefined>;
 }
 
-export function gerarPDF({ dados, allRecords, start, end, setores, charts }: GerarPdfParams): void {
+export async function gerarPDF({ dados, allRecords, start, end, setores, charts }: GerarPdfParams): Promise<void> {
+  const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
   const PW = 210, PH = 297, M = 12, CW = PW - 2 * M;
 

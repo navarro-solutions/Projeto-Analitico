@@ -51,10 +51,10 @@ function App() {
     toast(`CSV exportado · ${filters.filtered.length} linhas`);
   }
 
-  function handleExportPdf() {
+  async function handleExportPdf() {
     toast('Gerando PDF…');
     try {
-      gerarPDF({
+      await gerarPDF({
         dados: filters.filtered,
         allRecords: records,
         start: filters.start,
