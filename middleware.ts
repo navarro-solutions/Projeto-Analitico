@@ -35,25 +35,6 @@ function isAuthorized(request: Request): boolean {
 }
 
 export default function middleware(request: Request) {
-  const url = new URL(request.url);
-  if (url.searchParams.get('__authdebug') === '1') {
-    const raw = process.env.BASIC_AUTH_CREDENTIALS;
-    const validCreds = parseCredentials(raw);
-    // mascara letras/dígitos mas preserva delimitadores e espaços/aspas
-    // "escondidas" pra diagnosticar sem expor a senha real
-    const masked = raw?.replace(/[A-Za-z]/g, 'a').replace(/[0-9]/g, '9');
-    return new Response(
-      JSON.stringify({
-        hasEnvVar: raw !== undefined,
-        envVarLength: raw?.length ?? 0,
-        envVarMasked: masked ?? null,
-        parsedUserCount: validCreds.size,
-        parsedUsers: [...validCreds.keys()],
-      }),
-      { headers: { 'content-type': 'application/json' } }
-    );
-  }
-
   if (isAuthorized(request)) return;
 
   return new Response('Autenticação necessária', {
