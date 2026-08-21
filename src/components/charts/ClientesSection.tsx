@@ -39,8 +39,8 @@ export function ClientesSection({ data, registerChart }: ClientesSectionProps) {
                   {
                     label: 'Atendimentos',
                     data: arr.map((a) => a[1]),
-                    backgroundColor: '#9B8CF2aa',
-                    borderColor: '#9B8CF2',
+                    backgroundColor: '#B08D57aa',
+                    borderColor: '#B08D57',
                     borderWidth: 1.4,
                     borderRadius: 6,
                     maxBarThickness: 22,

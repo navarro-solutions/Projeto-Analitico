@@ -41,7 +41,7 @@ export const ValueLabels: Plugin<'bar', ValueLabelsOptions> = {
         if (v === null || v === undefined) return;
         if (opts.hideZero && !v) return;
         const txt = opts.formatter ? opts.formatter(v) : fmtInt(v);
-        ctx.fillStyle = opts.color || '#E7EDF5';
+        ctx.fillStyle = opts.color || '#F5F3EA';
         const point = el as unknown as { x: number; y: number };
         if (chart.options.indexAxis === 'y') {
           ctx.textAlign = 'left';
@@ -77,13 +77,13 @@ export const DonutLabels: Plugin<'doughnut', DonutLabelsOptions> = {
     ctx.textBaseline = 'middle';
     const first = meta.data[0] as unknown as { x: number; y: number } | undefined;
     if (first) {
-      ctx.fillStyle = '#E7EDF5';
+      ctx.fillStyle = '#F5F3EA';
       ctx.font = "700 30px 'Inter',sans-serif";
       ctx.fillText(fmtInt(total), first.x, first.y - 7);
-      ctx.fillStyle = '#5F7086';
+      ctx.fillStyle = '#6E695D';
       ctx.font = "600 9px 'Inter',sans-serif";
       ctx.fillText('OCORRÊNCIAS', first.x, first.y + 13);
-      ctx.strokeStyle = '#22334A';
+      ctx.strokeStyle = '#2C2A24';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(first.x - 22, first.y + 3);
@@ -113,17 +113,17 @@ export function setupCharts() {
     ValueLabels,
     DonutLabels
   );
-  Chart.defaults.color = '#8CA0B8';
+  Chart.defaults.color = '#A8A296';
   Chart.defaults.font.family = "'Inter',sans-serif";
   Chart.defaults.font.size = 11.5;
-  Chart.defaults.plugins.tooltip.backgroundColor = '#0e1c2b';
-  Chart.defaults.plugins.tooltip.borderColor = '#2dd4e855';
+  Chart.defaults.plugins.tooltip.backgroundColor = '#1c1a14';
+  Chart.defaults.plugins.tooltip.borderColor = '#e8b92355';
   Chart.defaults.plugins.tooltip.borderWidth = 1;
   Chart.defaults.plugins.tooltip.padding = 10;
   Chart.defaults.plugins.tooltip.cornerRadius = 8;
 }
 
-export const gridStyle = { color: '#16233480', drawTicks: false };
+export const gridStyle = { color: '#2c2a2480', drawTicks: false };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type ChartInstance = Chart<any, any, any>;

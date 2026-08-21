@@ -13,8 +13,8 @@ export const fmtDate = (s: string | null | undefined): string => {
 };
 
 const PALETTE = [
-  '#2DD4E8', '#F5A623', '#9B8CF2', '#34D399', '#F4615C',
-  '#5EA8FF', '#E879C1', '#FBBF24', '#4ADE80', '#F87171',
+  '#E8B923', '#F2D272', '#B08D57', '#FFFFFF', '#8A7B4E',
+  '#D8D3C4', '#C99A1F', '#6E695D', '#F4E3A1', '#A67C3D',
 ];
 export const colorFor = (i: number): string => PALETTE[i % PALETTE.length];
 

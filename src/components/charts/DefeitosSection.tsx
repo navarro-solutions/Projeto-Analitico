@@ -50,10 +50,10 @@ export function DefeitosSection({ data, registerChart }: DefeitosSectionProps) {
                     {
                       data: arr.map((a) => a[1]),
                       backgroundColor: arr.map((_, i) => colorFor(i)),
-                      borderColor: '#101C2C',
+                      borderColor: '#161513',
                       borderWidth: 3,
                       hoverOffset: 8,
-                      hoverBorderColor: '#101C2C',
+                      hoverBorderColor: '#161513',
                     },
                   ],
                 }}
@@ -102,8 +102,8 @@ export function DefeitosSection({ data, registerChart }: DefeitosSectionProps) {
                   {
                     label: 'Volume total',
                     data: arr.map((a) => a[1]),
-                    backgroundColor: '#2DD4E833',
-                    borderColor: '#2DD4E8',
+                    backgroundColor: '#E8B92333',
+                    borderColor: '#E8B923',
                     borderWidth: 1.2,
                     borderRadius: 4,
                     barPercentage: 0.9,
@@ -112,8 +112,8 @@ export function DefeitosSection({ data, registerChart }: DefeitosSectionProps) {
                   {
                     label: 'Retornos',
                     data: arr.map((a) => ret[a[0]] || 0),
-                    backgroundColor: '#F4615Ccc',
-                    borderColor: '#F4615C',
+                    backgroundColor: '#E5484Dcc',
+                    borderColor: '#E5484D',
                     borderWidth: 1.2,
                     borderRadius: 4,
                     barPercentage: 0.9,
@@ -129,7 +129,7 @@ export function DefeitosSection({ data, registerChart }: DefeitosSectionProps) {
                 plugins: {
                   legend: { position: 'top', align: 'end', labels: { boxWidth: 10, boxHeight: 10, padding: 14, font: { size: 11 } } },
                   // @ts-expect-error custom plugin options
-                  valueLabels: { enabled: true, size: 10, color: '#C8D6E5' },
+                  valueLabels: { enabled: true, size: 10, color: '#E8E4D6' },
                   tooltip: { callbacks: { label: (cx) => ` ${cx.dataset.label}: ${fmtInt(cx.parsed.x ?? 0)}` } },
                 },
                 scales: {
@@ -138,7 +138,7 @@ export function DefeitosSection({ data, registerChart }: DefeitosSectionProps) {
                     grid: { display: false },
                     ticks: {
                       font: { size: 10 },
-                      color: '#8CA0B8',
+                      color: '#A8A296',
                       callback(this: unknown, value: string | number) {
                         const scale = this as { getLabelForValue: (v: number) => string };
                         const l = scale.getLabelForValue(Number(value));

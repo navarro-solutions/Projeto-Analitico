@@ -4,20 +4,20 @@ import type { ChartInstance } from './chartSetup';
 import type { AtendimentoRecord } from '../types';
 
 const PAL = {
-  bg: [11, 20, 32] as [number, number, number],
-  panel: [16, 28, 44] as [number, number, number],
-  panel2: [19, 34, 52] as [number, number, number],
-  border: [34, 51, 74] as [number, number, number],
-  text: [231, 237, 245] as [number, number, number],
-  muted: [140, 160, 184] as [number, number, number],
-  muted2: [95, 112, 134] as [number, number, number],
-  cyan: [45, 212, 232] as [number, number, number],
+  bg: [10, 10, 10] as [number, number, number],
+  panel: [22, 21, 19] as [number, number, number],
+  panel2: [31, 29, 25] as [number, number, number],
+  border: [44, 42, 36] as [number, number, number],
+  text: [245, 243, 234] as [number, number, number],
+  muted: [168, 162, 150] as [number, number, number],
+  muted2: [110, 105, 93] as [number, number, number],
+  cyan: [232, 185, 35] as [number, number, number],
   green: [52, 211, 153] as [number, number, number],
-  amber: [245, 166, 35] as [number, number, number],
-  red: [244, 97, 92] as [number, number, number],
-  violet: [155, 140, 242] as [number, number, number],
+  amber: [217, 154, 43] as [number, number, number],
+  red: [229, 72, 77] as [number, number, number],
+  violet: [176, 141, 87] as [number, number, number],
 };
-const CORES = ['#2DD4E8', '#F5A623', '#9B8CF2', '#34D399', '#F4615C', '#5EA8FF', '#E879C1', '#FBBF24', '#4ADE80', '#F87171'];
+const CORES = ['#E8B923', '#F2D272', '#B08D57', '#FFFFFF', '#8A7B4E', '#D8D3C4', '#C99A1F', '#6E695D', '#F4E3A1', '#A67C3D'];
 const hexRgb = (h: string): [number, number, number] => [
   parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16),
 ];
@@ -43,7 +43,7 @@ function capturaChart(chart: ChartInstance | null | undefined, escala = 3): Capt
     tmp.height = cv.height;
     const x = tmp.getContext('2d');
     if (!x) return null;
-    x.fillStyle = '#101C2C';
+    x.fillStyle = '#161513';
     x.fillRect(0, 0, tmp.width, tmp.height);
     x.drawImage(cv, 0, 0);
     return { url: tmp.toDataURL('image/png'), w: tmp.width, h: tmp.height };

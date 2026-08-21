@@ -36,7 +36,7 @@ export function KpiGrid({ kpi }: { kpi: KpiValues }) {
   return (
     <div className="kpis">
       <KpiCard
-        accent="var(--cyan)"
+        accent="var(--gold)"
         label="Total de Atendimentos"
         icon={<IconTotal />}
         value={fmtInt(kpi.total)}
@@ -62,7 +62,7 @@ export function KpiGrid({ kpi }: { kpi: KpiValues }) {
         sub={<><b>{kpi.pctRetorno}%</b> de taxa de reincidência</>}
       />
       <KpiCard
-        accent="var(--violet)"
+        accent="var(--bronze)"
         label="Tempo Médio de Atendimento"
         icon={<IconTma />}
         value={tmaLabel}

@@ -11,10 +11,10 @@ export function TopBar({ onExportCsv, onExportPdf, onSync, syncing }: TopBarProp
   return (
     <div className="topbar">
       <div className="brand">
-        <div className="brand-mark" />
+        <img src="/gotham-logo.jpg" alt="Gotham Portaria" className="brand-logo" />
         <div>
-          <h1>Central de Operações</h1>
-          <p>GESTÃO DE ATENDIMENTOS · CFTV · ALARMES · CONTROLE DE ACESSO · PORTARIA REMOTA</p>
+          <h1>Painel de Atendimentos Técnicos</h1>
+          <p>GOTHAM PORTARIA · GESTÃO DE ATENDIMENTOS · CFTV · ALARMES · CONTROLE DE ACESSO</p>
         </div>
       </div>
       <div className="top-actions no-print">

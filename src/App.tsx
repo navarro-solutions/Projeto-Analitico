@@ -43,7 +43,7 @@ function App() {
   );
 
   useEffect(() => {
-    document.title = 'Central de Operações — Gestão de Atendimentos';
+    document.title = 'Painel de Atendimentos Técnicos — Gotham Portaria';
   }, []);
 
   function handleExportCsv() {
