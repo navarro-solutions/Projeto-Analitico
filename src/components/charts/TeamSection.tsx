@@ -2,7 +2,9 @@ import { useMemo } from 'react';
 import { Bar } from 'react-chartjs-2';
 import { countBy, sumBy, topEntries } from '../../lib/chartData';
 import { gridStyle, type ChartInstance } from '../../lib/chartSetup';
-import { colorFor, fmtMoney } from '../../lib/format';
+import { fmtMoney } from '../../lib/format';
+
+const ORANGE = '#E8821A';
 import type { AtendimentoRecord } from '../../types';
 
 interface TeamSectionProps {
@@ -43,7 +45,7 @@ export function TeamSection({ data, registerChart }: TeamSectionProps) {
                   {
                     label: 'Atendimentos',
                     data: arr.map((a) => a[1]),
-                    backgroundColor: arr.map((_, i) => colorFor(i)),
+                    backgroundColor: ORANGE,
                     borderRadius: 6,
                     maxBarThickness: 22,
                   },
@@ -90,7 +92,7 @@ export function TeamSection({ data, registerChart }: TeamSectionProps) {
                     <td style={{ width: '46%' }}>
                       <div className="bar-cell">
                         <div className="track">
-                          <span style={{ width: `${((custo / maxCost) * 100).toFixed(1)}%`, background: colorFor(i) }} />
+                          <span style={{ width: `${((custo / maxCost) * 100).toFixed(1)}%`, background: ORANGE }} />
                         </div>
                       </div>
                     </td>
