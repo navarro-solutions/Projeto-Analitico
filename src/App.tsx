@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import type { ChartInstance } from './lib/chartSetup';
 import { TopBar } from './components/TopBar';
 import { SourceBar } from './components/SourceBar';
@@ -113,6 +114,7 @@ function App() {
       </footer>
 
       <Toast />
+      <Analytics />
     </div>
   );
 }
